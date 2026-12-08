@@ -239,8 +239,6 @@ const Header: React.FC = () => {
 
     // Render the navigation tabs for screen sizes > 960px
     const renderTabs = () => {
-        const isNotSpanish= !(i18n.language.startsWith("es"));
-
         return (
             <Tabs
                 centered
@@ -252,9 +250,7 @@ const Header: React.FC = () => {
                 value={tabValue} 
             >
                 <Tab aria-controls="map-tabpanel" component={Link} id="map-tab" label={t("map")} to="/" value={0} />
-                { isNotSpanish && (
-                    <Tab aria-controls="explore-tabpanel" component={Link} id="explore-tab" label={t("header-explore")} to="/explore" value={1} />
-                )}
+                <Tab aria-controls="explore-tabpanel" component={Link} id="explore-tab" label={t("header-explore")} to="/explore" value={1} />
                 <Tab component={Link} id="about-tabpanel" label={t("common_about")} to="/about" value={2} />
             </Tabs>
         );

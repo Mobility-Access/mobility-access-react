@@ -38,9 +38,15 @@ const ExplorationPanel = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [hasFrame, setHasFrame] = useState<boolean>(false);
     const { i18n } = useTranslation();
-    const srcUrl = i18n.language.startsWith("en") ? 
-    `${baseExploreUrl}/visualize_wrm_app` :
-    `${baseExploreUrl}/onmarcheonroule_visualiser`
+    let srcUrl = "";
+    if (i18n.language.startsWith("en")) {
+        srcUrl = `${baseExploreUrl}/visualize_wrm_app`
+    } else if (i18n.language.startsWith("fr")) {
+        srcUrl = `${baseExploreUrl}/onmarcheonroule_visualiser`
+    } else {
+        srcUrl = `${baseExploreUrl}/walkrollmap_explorar`
+    }
+
     
     useEffect(() => {
         if (hasFrame) {
