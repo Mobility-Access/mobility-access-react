@@ -14,10 +14,16 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
 
-### `npm test`
+### `npm run test:e2e`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Builds the app and runs the [Playwright](https://playwright.dev) smoke tests in `e2e` against it.\
+The API and map tiles are mocked, so no server or `.env` file is needed.
+
+Install the test browser once before the first run: `npx playwright install chromium`
+
+### `npm run typecheck` and `npm run lint`
+
+Check the types and lint rules. These run in CI along with the smoke tests.
 
 ### `npm run build`
 

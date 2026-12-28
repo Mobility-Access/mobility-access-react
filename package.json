@@ -32,7 +32,10 @@
   "scripts": {
     "start": "vite",
     "build": "tsc && vite build",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "typecheck": "tsc && tsc -p e2e",
+    "lint": "eslint \"./{src,e2e}/**/*.{ts,tsx}\" playwright.config.ts",
+    "test:e2e": "playwright test"
   },
   "browserslist": {
     "production": [
@@ -53,7 +56,9 @@
     "@mui/material": "^5.15.12",
     "@mui/styles": "^5.15.12",
     "@mui/x-date-pickers": "^6.19.8",
+    "@playwright/test": "1.61.1",
     "@types/lodash.debounce": "^4.0.6",
+    "@types/node": "^18.19.130",
     "@types/react": "^17.0.1",
     "@types/react-dom": "^17.0.1",
     "@types/react-router-dom": "^5.1.7",
