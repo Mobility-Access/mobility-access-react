@@ -64,7 +64,7 @@ deploy() {
 
   npm ci
   npm run lint
-  npm run type-check
+  npm run typecheck
   npm run build
   [[ -s build/index.html ]] || { echo "Build has no index.html" >&2; exit 1; }
 
