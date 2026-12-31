@@ -2,6 +2,7 @@
 #
 # Usage: ./deploy.sh [deploy|rollback]
 # Per-server settings live in ~/.config/mobility-deploy.env
+# The Node version comes from .nvmrc in the repo
 
 set -euo pipefail
 
@@ -29,6 +30,20 @@ rollback() {
   activate "$prev"
 }
 
+load_node() {
+  [[ -f "$REPO/.nvmrc" ]] || { echo "No .nvmrc on this branch" >&2; exit 1; }
+
+  # nvm isn't written for strict mode, so relax it briefly
+  set +eu
+  . "$HOME/.nvm/nvm.sh" --no-use
+  nvm install   # installs if needed, then uses the .nvmrc version
+  local nvm_status=$?
+  set -eu
+
+  [[ $nvm_status -eq 0 ]] || { echo "Could not load Node from .nvmrc" >&2; exit 1; }
+  echo "Node: $(node -v)"
+}
+
 deploy() {
   cd "$REPO"
   [[ -z "$(git status --porcelain)" ]] || { echo "Uncommitted changes" >&2; exit 1; }
@@ -45,9 +60,11 @@ deploy() {
     echo "No upstream branch, deploying local commits only"
   fi
 
+  load_node
+
   npm ci
   npm run lint
-  npm run typecheck
+  npm run type-check
   npm run build
   [[ -s build/index.html ]] || { echo "Build has no index.html" >&2; exit 1; }
 
